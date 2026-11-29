@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Session2.Models;
+using MVC.Models;
 
-namespace Session2.Controllers
+namespace MVC.Controllers
 {
     public class HomeController : Controller
     {

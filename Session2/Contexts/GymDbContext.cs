@@ -1,14 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Session2.Entities;
+using MVC.Entities;
 
-namespace Session2.Contexts
+namespace MVC.Contexts
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=True; TrustServerCertificate=True;");
-        }
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options) { } 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(GymDbContext).Assembly);

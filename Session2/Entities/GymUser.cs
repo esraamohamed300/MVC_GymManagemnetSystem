@@ -1,6 +1,6 @@
-﻿using Session2.Entities.Enums;
+﻿using MVC.Entities.Enums;
 
-namespace Session2.Entities
+namespace MVC.Entities
 {
     public abstract class GymUser : BaseEntity
     {

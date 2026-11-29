@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Session2.Entities;
+using MVC.Entities;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Session2.Configurations
+namespace MVC.Configurations
 {
     public class MemberConfiguration : GymUserConfiguration<Member>, IEntityTypeConfiguration<Member>
     {

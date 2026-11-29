@@ -1,4 +1,4 @@
-namespace Session2.Models
+namespace MVC.Models
 {
     public class ErrorViewModel
     {

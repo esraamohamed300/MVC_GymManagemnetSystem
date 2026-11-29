@@ -4,6 +4,10 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+
+
+	<RootNamespace>MVC</RootNamespace>
+	<AssemblyName>MVC</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>

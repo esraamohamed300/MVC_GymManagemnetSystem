@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using Session2.Contexts;
+using MVC.Contexts;
 
 #nullable disable
 
-namespace Session2.Migrations
+namespace MVC.Migrations
 {
     [DbContext(typeof(GymDbContext))]
     partial class GymDbContextModelSnapshot : ModelSnapshot
@@ -23,7 +23,7 @@ namespace Session2.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Session2.Entities.Member", b =>
+            modelBuilder.Entity("MVC.Entities.Member", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -63,7 +63,7 @@ namespace Session2.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty<Dictionary<string, object>>("Address", "Session2.Entities.Member.Address#Address", b1 =>
+                    b.ComplexProperty<Dictionary<string, object>>("Address", "MVC.Entities.Member.Address#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -95,7 +95,7 @@ namespace Session2.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Session2.Entities.Membership", b =>
+            modelBuilder.Entity("MVC.Entities.Membership", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -132,7 +132,7 @@ namespace Session2.Migrations
                     b.ToTable("Memberships");
                 });
 
-            modelBuilder.Entity("Session2.Entities.Plan", b =>
+            modelBuilder.Entity("MVC.Entities.Plan", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -173,7 +173,7 @@ namespace Session2.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Session2.Entities.Session", b =>
+            modelBuilder.Entity("MVC.Entities.Session", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -217,7 +217,7 @@ namespace Session2.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Session2.Entities.Trainer", b =>
+            modelBuilder.Entity("MVC.Entities.Trainer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -259,7 +259,7 @@ namespace Session2.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty<Dictionary<string, object>>("Address", "Session2.Entities.Trainer.Address#Address", b1 =>
+                    b.ComplexProperty<Dictionary<string, object>>("Address", "MVC.Entities.Trainer.Address#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -293,15 +293,15 @@ namespace Session2.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Session2.Entities.Membership", b =>
+            modelBuilder.Entity("MVC.Entities.Membership", b =>
                 {
-                    b.HasOne("Session2.Entities.Member", "Member")
+                    b.HasOne("MVC.Entities.Member", "Member")
                         .WithMany("Memberships")
                         .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Session2.Entities.Plan", "Plan")
+                    b.HasOne("MVC.Entities.Plan", "Plan")
                         .WithMany("Memberships")
                         .HasForeignKey("PlanId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -312,9 +312,9 @@ namespace Session2.Migrations
                     b.Navigation("Plan");
                 });
 
-            modelBuilder.Entity("Session2.Entities.Session", b =>
+            modelBuilder.Entity("MVC.Entities.Session", b =>
                 {
-                    b.HasOne("Session2.Entities.Trainer", "Trainer")
+                    b.HasOne("MVC.Entities.Trainer", "Trainer")
                         .WithMany("Sessions")
                         .HasForeignKey("TrainerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -323,17 +323,17 @@ namespace Session2.Migrations
                     b.Navigation("Trainer");
                 });
 
-            modelBuilder.Entity("Session2.Entities.Member", b =>
+            modelBuilder.Entity("MVC.Entities.Member", b =>
                 {
                     b.Navigation("Memberships");
                 });
 
-            modelBuilder.Entity("Session2.Entities.Plan", b =>
+            modelBuilder.Entity("MVC.Entities.Plan", b =>
                 {
                     b.Navigation("Memberships");
                 });
 
-            modelBuilder.Entity("Session2.Entities.Trainer", b =>
+            modelBuilder.Entity("MVC.Entities.Trainer", b =>
                 {
                     b.Navigation("Sessions");
                 });

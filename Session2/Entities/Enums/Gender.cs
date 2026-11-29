@@ -1,4 +1,4 @@
-﻿namespace Session2.Entities.Enums
+﻿namespace MVC.Entities.Enums
 {
     public enum Gender
     {

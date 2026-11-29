@@ -1,4 +1,4 @@
-﻿namespace Session2.Entities
+﻿namespace MVC.Entities
 {
     public class Session : BaseEntity
     {

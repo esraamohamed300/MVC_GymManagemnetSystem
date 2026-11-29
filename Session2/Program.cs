@@ -1,4 +1,9 @@
-namespace Session2
+using MVC.Repositories.Interfaces;
+using MVC.Repositories.Classes;
+using MVC.Contexts;
+using Microsoft.EntityFrameworkCore;
+
+namespace MVC
 {
     public class Program
     {
@@ -8,6 +13,13 @@ namespace Session2
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefultConnection"]);
+            });
 
             var app = builder.Build();
 

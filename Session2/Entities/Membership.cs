@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Session2.Entities
+namespace MVC.Entities
 {
     public class Membership : BaseEntity
     {
