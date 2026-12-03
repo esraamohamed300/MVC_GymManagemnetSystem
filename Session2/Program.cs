@@ -2,6 +2,10 @@ using MVC.Repositories.Interfaces;
 using MVC.Repositories.Classes;
 using MVC.Contexts;
 using Microsoft.EntityFrameworkCore;
+using MVC.Services.Interfaces;
+using MVC.Services.Classes;
+using AutoMapper;
+using MVC.Profiles;
 
 namespace MVC
 {
@@ -14,11 +18,23 @@ namespace MVC
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefultConnection"]);
+            });
+
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();            
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+
+
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
             });
 
             var app = builder.Build();

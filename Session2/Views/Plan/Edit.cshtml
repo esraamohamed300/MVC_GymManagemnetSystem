@@ -1,4 +1,5 @@
-﻿@model UpdatePlanViewModel
+﻿@using MVC.ViewModel.Plans
+@model UpdatePlanViewModel
 @{
     ViewBag.Title = "Edit Plan";
 }
@@ -50,3 +51,7 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
