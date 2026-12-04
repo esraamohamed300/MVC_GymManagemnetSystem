@@ -5,16 +5,12 @@ using MVC.Entities;
 
 namespace MVC.Repositories.Classes
 {
-    public class PlanRepository : IPlanRepository
+    public class PlanRepository : GenericRepository<Plan>, IPlanRepository 
     {
         private readonly GymDbContext _dbcontext;
-        public PlanRepository (GymDbContext dbcontext)
+        public PlanRepository (GymDbContext dbcontext) : base(dbcontext)
         {
            _dbcontext = dbcontext;
-        }
-        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
-        {
-            return await _dbcontext.Plans.AsNoTracking().ToListAsync(ct);
         }
 
         public async Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default)
@@ -22,18 +18,5 @@ namespace MVC.Repositories.Classes
             return await _dbcontext.Plans.FindAsync([id],ct);
         }
 
-        public async Task<int> UpdateAsync( CancellationToken ct = default)
-        {
-            try
-            {
-                return await _dbcontext.SaveChangesAsync(ct);
-            }
-            catch (Exception ex) {
-                Console.WriteLine(ex);
-                return 0;
-            
-            }
-
-        }
     }
 }

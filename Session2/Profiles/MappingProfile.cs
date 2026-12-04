@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using MVC.Contexts;
 using MVC.ViewModel.Members;
 using MVC.ViewModel.Trainers;
+using MVC.ViewModel.Memberships;
 
 namespace MVC.Profiles
 {
@@ -14,6 +15,7 @@ namespace MVC.Profiles
         {
             MapMember();
             MapTrainer();
+            MapMembership();
 
         }
 
@@ -47,7 +49,7 @@ namespace MVC.Profiles
 
             CreateMap<UpdateMemberViewModel, Member>()
                 .ForMember(dest => dest.Name, options => options.Ignore())
-                .AfterMap((src,dest)=>
+                .AfterMap((src, dest) =>
                 {
                     dest.Address.BuildingNumber = src.BuildingNumber;
                     dest.Address.City = src.City;
@@ -56,7 +58,6 @@ namespace MVC.Profiles
                 });
 
         }
-
 
         private void MapTrainer()
         {
@@ -77,7 +78,7 @@ namespace MVC.Profiles
                 .ForMember(dest => dest.City, options => options.MapFrom(src => src.Address.City));
 
             CreateMap<TrainerUpdateViewModel, Trainer>()
-                .ForMember(dest=>dest.Name, options => options.Ignore())
+                .ForMember(dest => dest.Name, options => options.Ignore())
                 .ForMember(dest => dest.Address, options => options.MapFrom(src => new Address
                 {
                     BuildingNumber = src.BuildingNumber,
@@ -95,6 +96,16 @@ namespace MVC.Profiles
 
 
 
+        }
+
+        private void MapMembership()
+        {
+            CreateMap<Membership, MembershipViewModel>()
+                .ForMember(dest => dest.PlanName, options => options.MapFrom(src => src.Plan.Name))
+                .ForMember(dest => dest.MemberName, options => options.MapFrom(src => src.Member.Name));
+
+        //        .ForMember(dest => dest.StartDate, options => options.MapFrom(src => src.StartDate.ToString()))
+        //        .ForMember(dest => dest.EndDate, options => options.MapFrom(src => src.EndDate.ToString()));
         }
     }
 }

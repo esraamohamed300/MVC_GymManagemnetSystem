@@ -1,10 +1,12 @@
 ﻿using MVC.Entities;
+using MVC.ViewModel.Memberships;
 using System.Linq.Expressions;
 
 namespace MVC.Repositories.Interfaces
 {
-    public interface IMembershipRepository
+    public interface IMembershipRepository : IGenericRepository<Membership> 
     {
-        Task<bool> AnyAsync(Expression <Func<Membership,bool>> predicate, CancellationToken ct);
+        Task<IEnumerable<Membership>> GetAllMembershipWithMemberAndPlanAsync(Expression<Func<Membership, bool>> predicate = null, CancellationToken ct = default);
+
     }
 }
