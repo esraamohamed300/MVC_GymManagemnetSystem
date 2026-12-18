@@ -19,7 +19,7 @@ namespace MVC.Repositories.Classes
             IQueryable<Membership> query = _dbcontext.Memberships.AsNoTracking()
                                                 .Include(m => m.Member)
                                                 .Include(m => m.Plan);
-                
+                 
 
             if (predicate is not null)
             {
@@ -27,6 +27,14 @@ namespace MVC.Repositories.Classes
             }
 
             return await query.OrderBy(m => m.StartDate).ToListAsync(ct);
+        }
+
+        public async Task<DateTime?> GetLastestEndDateAsync(int memberId,DateTime dateTime, CancellationToken ct = default)
+        {
+            return await _dbcontext.Memberships.AsNoTracking()
+                .Where(m => m.MemberId == memberId && m.EndDate > dateTime )
+                .Select(m => m.EndDate)
+                .MaxAsync(endDate => (DateTime?)endDate, ct);
         }
     }
 }

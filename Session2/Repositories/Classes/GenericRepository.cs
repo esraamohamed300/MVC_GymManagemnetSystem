@@ -35,9 +35,17 @@ namespace MVC.Repositories.Classes
 
         }
 
-        public async Task<IEnumerable<T>> GetAllAsync(CancellationToken ct)
+        public async Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken ct = default)
         {
-            return await _dbcontext.Set<T>().AsNoTracking().ToListAsync(ct);
+            if (predicate is not null)
+            {
+                return await _dbcontext.Set<T>().AsNoTracking().Where(predicate).ToListAsync(ct);
+
+            }
+            else
+            {
+                return await _dbcontext.Set<T>().AsNoTracking().ToListAsync(ct);
+            }
         }
 
         public async Task<int> UpdateAsync(CancellationToken ct = default)

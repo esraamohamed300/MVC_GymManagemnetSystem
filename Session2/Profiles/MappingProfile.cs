@@ -1,11 +1,12 @@
 ﻿using AutoMapper;
-using MVC.Entities;
-using MVC.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using MVC.Contexts;
+using MVC.Entities;
+using MVC.Repositories.Interfaces;
 using MVC.ViewModel.Members;
-using MVC.ViewModel.Trainers;
 using MVC.ViewModel.Memberships;
+using MVC.ViewModel.Sessions;
+using MVC.ViewModel.Trainers;
 
 namespace MVC.Profiles
 {
@@ -16,6 +17,7 @@ namespace MVC.Profiles
             MapMember();
             MapTrainer();
             MapMembership();
+            MapSession();
 
         }
 
@@ -104,8 +106,23 @@ namespace MVC.Profiles
                 .ForMember(dest => dest.PlanName, options => options.MapFrom(src => src.Plan.Name))
                 .ForMember(dest => dest.MemberName, options => options.MapFrom(src => src.Member.Name));
 
-        //        .ForMember(dest => dest.StartDate, options => options.MapFrom(src => src.StartDate.ToString()))
-        //        .ForMember(dest => dest.EndDate, options => options.MapFrom(src => src.EndDate.ToString()));
+            CreateMap<Member, MemberSelectViewModel>();
+            CreateMap<Plan, PlanSelectViewModel>();
         }
+
+        private void MapSession()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(dest => dest.TrainerName, options => options.MapFrom(src => src.Trainer.Name));
+
+            CreateMap<Session, UpdateSessionViewModel>();
+
+            CreateMap<CreateSessionViewModel, Session>();
+
+            CreateMap<UpdateSessionViewModel, Session>();
+
+            CreateMap<Trainer, TrainerSelectViewModel>();
+        }
+
     }
 }

@@ -23,5 +23,13 @@ namespace MVC.Repositories.Classes
                                                            .ThenInclude(mb => mb.Plan)
                                                            .FirstOrDefaultAsync(mb=> mb.Id == id,ct);
         }
+
+        public async Task<string?> GetPhotoAsync(int id, CancellationToken ct = default)
+        {
+            return await _dbcontext.Members.AsNoTracking()
+                                       .Where(m => m.Id == id)
+                                       .Select(m => m.Photo)
+                                       .FirstOrDefaultAsync(ct);
+        }
     }
 }

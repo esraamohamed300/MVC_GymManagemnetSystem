@@ -11,10 +11,13 @@ namespace MVC.Services.Classes
         private readonly IMemberRepository _memberRepo;
         private readonly IMembershipRepository _membershipRepo;
         private readonly IMapper _mapper;
-        public MemberService(IMemberRepository memberRepository,IMembershipRepository membershiprepo ,IMapper mapper)
+        private readonly IAttachmentService _attachmentService;
+        private const string PhotosFolder = "MembersPictures";
+        public MemberService(IMemberRepository memberRepository,IMembershipRepository membershiprepo ,IMapper mapper, IAttachmentService attachmentService)
         {
             _memberRepo = memberRepository;
             _membershipRepo = membershiprepo;
+            _attachmentService = attachmentService;
             _mapper = mapper;
         }
 
@@ -37,8 +40,18 @@ namespace MVC.Services.Classes
                 return false;
             }
 
+            await using var photoStream = model.PhotoFile?.OpenReadStream();
+            var photo = await _attachmentService.UploadAsync(photoStream, model.PhotoFile?.FileName, PhotosFolder, ct);
+            if (string.IsNullOrEmpty(photo)) { 
+                return false;
+            }
             var member = _mapper.Map<Member>(model);
+            member.Photo = photo;
             var result = await _memberRepo.AddAsync(member, ct);
+            if (result == 0)
+            {
+                 _attachmentService.Delete(photo, PhotosFolder);
+            }
 
             return result>0;
 
@@ -58,13 +71,18 @@ namespace MVC.Services.Classes
                 return false;
             }
 
-            return await _memberRepo.DeleteAsync(member, ct) > 0;
+            var result = await _memberRepo.DeleteAsync(member, ct) > 0;
+            if (result)
+            {
+                _attachmentService.Delete(member.Photo, PhotosFolder);
+            }
 
+            return result;
         }
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct)
         {
-            var members = await _memberRepo.GetAllAsync(ct);
+            var members = await _memberRepo.GetAllAsync(ct: ct);
             return _mapper.Map<IEnumerable<MemberViewModel>>(members);  
 
         }
@@ -107,6 +125,11 @@ namespace MVC.Services.Classes
             _mapper.Map<UpdateMemberViewModel, Member>(model, member);
             var result = await _memberRepo.UpdateAsync(ct);
             return result > 0;
+        }
+
+        public async Task<string?> GetMemberPhotoAsync(int id, CancellationToken ct = default)
+        {
+            return await _memberRepo.GetPhotoAsync(id, ct);
         }
     }
 }

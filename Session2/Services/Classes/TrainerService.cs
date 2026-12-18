@@ -18,7 +18,7 @@ namespace MVC.Services.Classes
 
         public async Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken ct = default)
         {
-            var trainers = await _trainerRepo.GetAllAsync(ct);
+            var trainers = await _trainerRepo.GetAllAsync(ct: ct);
             return _mapper.Map<IEnumerable<TrainerViewModel>>(trainers);
         }
 
