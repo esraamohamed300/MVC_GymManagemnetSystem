@@ -5,7 +5,6 @@ namespace MVC.Repositories.Interfaces
 {
     public interface IPlanRepository : IGenericRepository<Plan>
     {
-        Task<Plan?> GetByIdAsync(int id ,CancellationToken ct = default);
 
     }
 }

@@ -14,10 +14,6 @@ namespace MVC.Repositories.Classes
             _dbcontext = dbcontext;
         }
 
-        public async Task<Trainer?> GetByIdAsync(int id, CancellationToken ct = default)
-        {
-            return await _dbcontext.Trainers.FindAsync([id], ct);
-        }
 
         public async Task<bool> HasSessionsAsync(int id, CancellationToken ct = default)
         {

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MVC.Services.Interfaces;
@@ -5,6 +6,7 @@ using MVC.ViewModel.Sessions;
 
 namespace MVC.Controllers
 {
+    [Authorize(Roles = "SuperAdmin")]
     public class SessionController : Controller
     {
         private readonly ISessionService _sessionService;

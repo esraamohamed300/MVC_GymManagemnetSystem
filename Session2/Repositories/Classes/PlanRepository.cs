@@ -13,10 +13,6 @@ namespace MVC.Repositories.Classes
            _dbcontext = dbcontext;
         }
 
-        public async Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default)
-        {
-            return await _dbcontext.Plans.FindAsync([id],ct);
-        }
 
     }
 }

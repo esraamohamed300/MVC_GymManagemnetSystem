@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using MVC.Services.Interfaces;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MVC.Services.Classes;
+using MVC.Services.Interfaces;
 using MVC.ViewModel.Members;
 namespace MVC.Controllers
 {
+    [Authorize]
     public class MemberController : Controller
     {
         private readonly IMemberService _memberService;

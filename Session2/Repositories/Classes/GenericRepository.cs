@@ -34,7 +34,10 @@ namespace MVC.Repositories.Classes
             return await (Tracking ? _dbcontext.Set<T>().FirstOrDefaultAsync(predicate, ct) : _dbcontext.Set<T>().AsNoTracking().FirstOrDefaultAsync(predicate, ct));
 
         }
-
+        public async Task<T?> GetByIdAsync(int id, CancellationToken ct = default)
+        {
+            return await _dbcontext.Set<T>().FindAsync([id], ct);
+        }
         public async Task<IEnumerable<T>> GetAllAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken ct = default)
         {
             if (predicate is not null)
@@ -63,6 +66,18 @@ namespace MVC.Repositories.Classes
             {
                 Console.WriteLine(ex);
                 return 0;
+            }
+        }
+
+        public async Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken ct = default)
+        {
+           if (predicate is not null)
+            {
+                return await _dbcontext.Set<T>().CountAsync(predicate, ct);
+            }
+            else
+            {
+                return await _dbcontext.Set<T>().CountAsync(ct);
             }
         }
     }
