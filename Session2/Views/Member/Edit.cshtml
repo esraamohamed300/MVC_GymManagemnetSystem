@@ -11,9 +11,25 @@
     </div>
 </div>
 
-<form asp-action="Edit" method="post" class="card-r form-card">
+<form asp-action="Edit" method="post" class="card-r form-card" enctype="multipart/form-data">
     <input type="hidden" asp-for="Name" />
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Profile photo</h2>
+        <p class="form-section-hint">Leave empty to keep the current photo. JPG or PNG, up to 5 MB.</p>
+        <label class="photo-drop">
+            <img class="avatar" id="photo-preview"
+                 src="@Url.Action("Picture", new { id = ViewContext.RouteData.Values["id"] })" alt=""
+                 onerror="this.onerror=null;this.src='@Url.Content("~/images/default-avatar.png")'" />
+            <span>
+                <strong>Change photo</strong>
+                <small>Click to browse your files</small>
+            </span>
+            <input asp-for="PhotoFile" type="file" accept=".jpg,.jpeg,.png" data-photo-input="#photo-preview" />
+        </label>
+        <span asp-validation-for="PhotoFile" class="field-error"></span>
+    </div>
 
     <div class="form-section">
         <h2 class="form-section-title">Contact</h2>

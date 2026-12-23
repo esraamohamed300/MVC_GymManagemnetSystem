@@ -122,8 +122,35 @@ namespace MVC.Services.Classes
                 return false;
             }
 
+            string? oldPhoto = null;
+            string? newPhoto = null;
+
+            if (model.PhotoFile is not null)
+            {
+                await using var photoStream = model.PhotoFile.OpenReadStream();
+                newPhoto = await _attachmentService.UploadAsync(photoStream, model.PhotoFile.FileName, PhotosFolder, ct);
+                if (string.IsNullOrEmpty(newPhoto))
+                {
+                    return false;   
+                }
+                oldPhoto = member.Photo;
+                member.Photo = newPhoto;
+            }
             _mapper.Map<UpdateMemberViewModel, Member>(model, member);
+
             var result = await _memberRepo.UpdateAsync(ct);
+
+            if (result > 0)
+            {
+                if (!string.IsNullOrEmpty(oldPhoto))
+                {
+                    _attachmentService.Delete(oldPhoto, PhotosFolder);
+                }
+            }
+            else if (!string.IsNullOrEmpty(newPhoto))
+            {
+                _attachmentService.Delete(newPhoto, PhotosFolder); 
+            }
             return result > 0;
         }
 

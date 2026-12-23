@@ -6,6 +6,9 @@ namespace MVC.ViewModel.Members
     {
         public string Name { get; set; } = null!;
 
+        [Display(Name = "ProfilePhoto")]
+        public IFormFile? PhotoFile { get; set; }
+
         [Required(ErrorMessage = "Email is required")]
         [StringLength(100, ErrorMessage = "Email must be less than 100 char")]
         [EmailAddress(ErrorMessage = "Invalid email format")]
