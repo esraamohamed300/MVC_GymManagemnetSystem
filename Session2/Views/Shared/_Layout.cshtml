@@ -68,15 +68,19 @@
                     <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, dd MMM yyyy")</span>
                     @if (User.Identity?.IsAuthenticated == true)
                     {
+                        var userName = User.Identity.Name ?? string.Empty;
+                        var initial = userName.Length > 0 ? char.ToUpperInvariant(userName[0]).ToString() : "?";
+
                         <div class="user-chip">
-                            <span class="avatar-txt">@(User.Identity.Name![..1].ToUpper())</span>
+                            <span class="avatar-txt">@initial</span>
                             <span class="who">
-                                <b>@User.Identity.Name</b>
+                                <b>@userName</b>
                                 <small>@(User.IsInRole("SuperAdmin") ? "Super admin" : "Admin")</small>
                             </span>
-                            @* Logout is a POST form, not a link *@
-                            <form asp-controller="Account" asp-action="Logout" method="post">
-                                <button type="submit" class="icon-btn danger" title="Logout" aria-label="Logout"><i class="bi bi-box-arrow-right"></i></button>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                                <button type="submit" class="icon-btn danger" title="Logout" aria-label="Logout">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </button>
                             </form>
                         </div>
                     }
