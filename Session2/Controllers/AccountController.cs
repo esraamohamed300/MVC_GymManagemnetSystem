@@ -157,5 +157,79 @@ namespace MVC.Controllers
         {
             return View();
         }
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            if (!RegisterViewModel.AvailableRoles.Contains(model.Role))
+            {
+                ModelState.AddModelError(nameof(model.Role), "Please choose a valid role.");
+                return View(model);
+            }
+
+            var user = new ApplicationUser()
+            {
+                FirstName = model.FirstName.Trim(),
+                LastName = model.LastName.Trim(),
+                Email = model.Email,
+                UserName = await GenerateUserNameAsync(model.FirstName, model.LastName)
+            };
+
+            var result = await _userManager.CreateAsync(user, model.Password);
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+                return View(model);
+            }
+
+            var roleResult = await _userManager.AddToRoleAsync(user, model.Role);
+            if (!roleResult.Succeeded)
+            {
+                await _userManager.DeleteAsync(user);  
+                foreach (var error in roleResult.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+                return View(model);
+            }
+
+            await _signInManager.SignInAsync(user, isPersistent: false);
+            return RedirectToAction("Index", "Home");
+        }
+
+        private async Task<string> GenerateUserNameAsync(string firstName, string lastName)
+        {
+            var baseName = new string($"{firstName}{lastName}".Where(char.IsAsciiLetterOrDigit).ToArray());
+            if (baseName.Length == 0)
+            {
+                baseName = "user";
+            }
+
+            var userName = baseName;
+            while (await _userManager.FindByNameAsync(userName) is not null)
+            {
+                userName = $"{baseName}{Random.Shared.Next(100, 1000)}";
+            }
+            return userName;
+        }
     }
 }

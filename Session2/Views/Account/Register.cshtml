@@ -1,0 +1,65 @@
+﻿@model RegisterViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_AuthLayout";
+    var roleItems = RegisterViewModel.AvailableRoles
+        .Select(r => new SelectListItem(r == "SuperAdmin" ? "Super admin" : r, r))
+        .ToList();
+}
+
+<div class="auth-icon"><i class="bi bi-person-plus"></i></div>
+<h1 class="auth-title">Create your account</h1>
+<p class="auth-sub">Register to try the gym management system.</p>
+
+<form asp-action="Register" method="post">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-grid">
+        <div class="field">
+            <label asp-for="FirstName"></label>
+            <input asp-for="FirstName" class="input-r" autofocus />
+            <span asp-validation-for="FirstName" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="LastName"></label>
+            <input asp-for="LastName" class="input-r" />
+            <span asp-validation-for="LastName" class="field-error"></span>
+        </div>
+    </div>
+
+    <div class="field">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="input-r" placeholder="name@example.com" />
+        <span asp-validation-for="Email" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Role"></label>
+        <select asp-for="Role" asp-items="roleItems" class="input-r">
+            <option value="">Choose a role</option>
+        </select>
+        <span asp-validation-for="Role" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" class="input-r" placeholder="••••••••" />
+        <div class="field-hint">At least 6 characters, with an uppercase letter, a lowercase letter, a number and a symbol.</div>
+        <span asp-validation-for="Password" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword" class="input-r" placeholder="••••••••" />
+        <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+    </div>
+
+    <button type="submit" class="btn-r btn-primary-r btn-block"><i class="bi bi-person-plus"></i> Create account</button>
+
+    <p style="text-align:center;margin:18px 0 0">Already have an account? <a asp-action="Login">Log in</a></p>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
